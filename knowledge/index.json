@@ -1,0 +1,114 @@
+{
+  "project": "PUBGM",
+  "platform": "Android",
+  "updated": "2026-12-07",
+  "compose": {
+    "global": [
+      "app.md",
+      "flows/tutorial.md",
+      "flows/lobby-entry.md",
+      "components/channel-auth.md",
+      "flows/logout-quick.md",
+      "components/reward-popup.md",
+      "pages/login.md"
+    ],
+    "logout_step": [
+      "flows/logout.md"
+    ],
+    "step_level": {
+      "usage": "YAML 里以 ${{PUBGM_KB_<SLUG>}} 引用，只作用于该步骤的 prompt",
+      "example": "prompt: ${{PUBGM_KB_FLOWS_LOGOUT}}"
+    },
+    "target_global_phase2": [
+      "app.md",
+      "flows/tutorial.md"
+    ],
+    "notes": "常驻集（global）每次 aiAct 都注入；当前 6 个文件是为与拆分前逐字一致。稳定后再收缩到 target_global_phase2，其余改为步骤级引用（A/B 验证后切换）。",
+    "global_min": [
+      "app.md",
+      "flows/tutorial.md"
+    ]
+  },
+  "items": [
+    {
+      "id": "pubgm/app",
+      "type": "app",
+      "title": "项目级通用规则",
+      "path": "knowledge/app.md",
+      "tags": "[global, rules]",
+      "chars": 216,
+      "owner": "migrator",
+      "confidence": "high"
+    },
+    {
+      "id": "pubgm/components:channel-auth",
+      "type": "component",
+      "title": "各渠道授权差异",
+      "path": "knowledge/components/channel-auth.md",
+      "tags": "[auth, channel]",
+      "chars": 302,
+      "owner": "migrator",
+      "confidence": "high"
+    },
+    {
+      "id": "pubgm/components:reward-popup",
+      "type": "component",
+      "title": "YOU GOT 奖励页特殊处理",
+      "path": "knowledge/components/reward-popup.md",
+      "tags": "[reward, popup]",
+      "chars": 150,
+      "owner": "migrator",
+      "confidence": "high"
+    },
+    {
+      "id": "pubgm/flows:lobby-entry",
+      "type": "flow",
+      "title": "登录后进入大厅的过渡与异常处理",
+      "path": "knowledge/flows/lobby-entry.md",
+      "tags": "[lobby, transition]",
+      "chars": 195,
+      "owner": "migrator",
+      "confidence": "high"
+    },
+    {
+      "id": "pubgm/flows:logout-quick",
+      "type": "flow",
+      "title": "登出快捷路径（登录用例自愈用）",
+      "path": "knowledge/flows/logout-quick.md",
+      "tags": "[logout, self-heal]",
+      "chars": 89,
+      "owner": "migrator",
+      "confidence": "high"
+    },
+    {
+      "id": "pubgm/flows:logout",
+      "type": "flow",
+      "title": "登出状态机（A–I 状态判定 + 三步登出）",
+      "path": "knowledge/flows/logout.md",
+      "tags": "[logout, state-machine]",
+      "chars": 1392,
+      "owner": "migrator",
+      "confidence": "high"
+    },
+    {
+      "id": "pubgm/flows:tutorial",
+      "type": "flow",
+      "title": "教程引导遮罩处理",
+      "path": "knowledge/flows/tutorial.md",
+      "tags": "[tutorial, overlay]",
+      "chars": 175,
+      "owner": "migrator",
+      "confidence": "high"
+    },
+    {
+      "id": "pubgm/pages:login",
+      "type": "page",
+      "title": "登录页与渠道选择面板（More）行为",
+      "path": "knowledge/pages/login.md",
+      "tags": "[login, more-panel, channel-entries]",
+      "chars": 626,
+      "owner": "human-confirm",
+      "confidence": "high"
+    }
+  ]
+}
